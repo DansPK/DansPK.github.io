@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DansPK — GitHub Profile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap');
+
+  :root {
+    --xp-blue-dark:   #0a246a;
+    --xp-blue-mid:    #3169c4;
+    --xp-blue-light:  #4f8fef;
+    --xp-silver:      #d4d0c8;
+    --xp-silver-dark: #a6a398;
+    --xp-white:       #ffffff;
+    --xp-bg:          #3a6ea5;
+    --xp-green:       #39d353;
+    --xp-text:        #000000;
+    --xp-shadow:      rgba(0,0,0,0.5);
+    --win-border:     #0831d9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    font-size: 11px;
+    background-color: var(--xp-bg);
+    background-image:
+      radial-gradient(ellipse at 30% 60%, #2a5a9a 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, #1a4a8a 0%, transparent 50%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* ── DESKTOP ── */
+  #desktop {
+    padding: 12px;
+    min-height: calc(100vh - 30px);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+
+  .desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 72px;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 2px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    font-size: 11px;
+    text-align: center;
+    transition: background 0.1s;
+  }
+  .desktop-icon:hover { background: rgba(255,255,255,0.15); }
+  .desktop-icon:active { background: rgba(255,255,255,0.25); }
+  .desktop-icon .icon-img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 4px;
+    image-rendering: pixelated;
+  }
+
+  /* ── TASKBAR ── */
+  #taskbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 30px;
+    background: linear-gradient(180deg, #1f5dc8 0%, #1649b0 4%, #2563d4 6%, #1d55c0 50%, #1a4eb8 94%, #1240a8 100%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    z-index: 9999;
+    border-top: 1px solid #0a246a;
+    box-shadow: 0 -1px 0 #5b9bd5;
+  }
+
+  #start-btn {
+    height: 24px;
+    padding: 0 8px 0 6px;
+    background: linear-gradient(180deg, #5faa3e 0%, #3d8f1e 50%, #2e7a10 100%);
+    border: 1px solid #2a7000;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.4);
+    white-space: nowrap;
+  }
+  #start-btn:hover { filter: brightness(1.1); }
+
+  .task-btn {
+    height: 22px;
+    padding: 0 8px;
+    background: linear-gradient(180deg, #3270d4 0%, #1b53c0 100%);
+    border: 1px solid #0a246a;
+    border-radius: 2px;
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .task-btn.active {
+    background: linear-gradient(180deg, #1a4ab0 0%, #2560c8 100%);
+    border-inset: inset;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.4);
+  }
+  .task-btn:hover { filter: brightness(1.15); }
+
+  #clock {
+    margin-left: auto;
+    color: white;
+    font-size: 11px;
+    padding: 0 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    background: rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+
+  /* ── WINDOW ── */
+  .window {
+    position: absolute;
+    background: var(--xp-silver);
+    border: 2px solid var(--xp-blue-dark);
+    border-radius: 6px 6px 4px 4px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.8);
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .window.hidden { display: none !important; }
+
+  .title-bar {
+    background: linear-gradient(180deg, #0058ef 0%, #2178f0 5%, #0f61e0 50%, #0a52d0 95%, #0845c0 100%);
+    padding: 3px 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    border-radius: 4px 4px 0 0;
+  }
+  .title-bar .icon { width: 14px; height: 14px; flex-shrink: 0; }
+  .title-bar .title {
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .title-buttons { display: flex; gap: 2px; }
+  .title-btn {
+    width: 21px; height: 21px;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.4);
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+    color: black;
+    flex-shrink: 0;
+  }
+  .btn-min { background: linear-gradient(180deg, #e8e4dc 0%, #c8c4bc 100%); }
+  .btn-max { background: linear-gradient(180deg, #e8e4dc 0%, #c8c4bc 100%); }
+  .btn-close {
+    background: linear-gradient(180deg, #e86058 0%, #c83028 100%);
+    color: white;
+  }
+  .title-btn:hover { filter: brightness(1.15); }
+  .title-btn:active { filter: brightness(0.9); }
+
+  /* Menu bar */
+  .menu-bar {
+    background: var(--xp-silver);
+    border-bottom: 1px solid var(--xp-silver-dark);
+    padding: 2px 4px;
+    display: flex;
+    gap: 2px;
+  }
+  .menu-item {
+    padding: 2px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .menu-item:hover { background: var(--xp-blue-mid); color: white; }
+
+  /* Address bar */
+  .address-bar {
+    background: var(--xp-silver);
+    border-bottom: 1px solid var(--xp-silver-dark);
+    padding: 2px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .address-bar span { color: #444; }
+  .address-input {
+    flex: 1;
+    background: white;
+    border: 1px inset #888;
+    padding: 1px 4px;
+    font-size: 11px;
+    font-family: 'Tahoma', sans-serif;
+  }
+
+  /* Window body */
+  .window-body {
+    flex: 1;
+    overflow-y: auto;
+    background: white;
+    padding: 0;
+  }
+  .window-body::-webkit-scrollbar { width: 16px; }
+  .window-body::-webkit-scrollbar-track { background: var(--xp-silver); border: 1px inset #888; }
+  .window-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c8c4bc, #d8d4cc, #c8c4bc);
+    border: 1px outset #888;
+  }
+
+  /* Status bar */
+  .status-bar {
+    background: var(--xp-silver);
+    border-top: 1px solid var(--xp-silver-dark);
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #444;
+    display: flex;
+    gap: 8px;
+  }
+  .status-panel {
+    border: 1px inset #888;
+    padding: 1px 4px;
+  }
+
+  /* ── CONTENT STYLES ── */
+  .content-area { padding: 16px; }
+
+  .xp-section {
+    margin-bottom: 20px;
+    border: 1px solid #c0c0c0;
+    border-radius: 0;
+  }
+
+  .xp-section-header {
+    background: linear-gradient(180deg, #4f8fef 0%, #3169c4 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+  }
+
+  .xp-section-body { padding: 10px 12px; background: white; font-size: 11px; line-height: 1.7; }
+
+  .xp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+  .xp-table th {
+    background: linear-gradient(180deg, #d4d0c8 0%, #b8b4ac 100%);
+    border: 1px solid #888;
+    padding: 3px 8px;
+    text-align: left;
+    font-weight: bold;
+  }
+  .xp-table td {
+    border: 1px solid #c0c0c0;
+    padding: 3px 8px;
+    background: white;
+  }
+  .xp-table tr:nth-child(even) td { background: #f4f2ee; }
+  .xp-table tr:hover td { background: #dbeeff; }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .badge-row img { height: 18px; }
+
+  .xp-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 2px;
+    color: #333;
+  }
+  .xp-progress {
+    height: 14px;
+    background: #d4d0c8;
+    border: 1px inset #888;
+    margin-bottom: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .xp-progress-fill {
+    height: 100%;
+    background: linear-gradient(180deg, #4f8fef 0%, #2060c8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 4px;
+    color: white;
+    font-size: 9px;
+    font-weight: bold;
+  }
+
+  .xp-card {
+    border: 1px outset #c0c0c0;
+    background: #f4f2ee;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .xp-card-title {
+    font-weight: bold;
+    color: var(--xp-blue-dark);
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .xp-card-sub { font-size: 10px; color: #555; margin-bottom: 4px; }
+
+  .xp-explorer-pane {
+    display: flex;
+    height: 100%;
+  }
+  .xp-sidebar {
+    width: 160px;
+    flex-shrink: 0;
+    background: #e8e4de;
+    border-right: 1px solid #c0c0c0;
+    padding: 8px 0;
+  }
+  .xp-sidebar-section {
+    margin-bottom: 4px;
+  }
+  .xp-sidebar-title {
+    background: linear-gradient(180deg, #3169c4 0%, #1a4ab0 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    padding: 3px 8px;
+    margin-bottom: 2px;
+  }
+  .xp-sidebar-link {
+    padding: 2px 12px;
+    font-size: 10px;
+    color: #0a246a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+  .xp-sidebar-link:hover { background: #c8e8ff; text-decoration: underline; }
+  .xp-main-pane { flex: 1; padding: 12px; overflow-y: auto; }
+
+  .xp-about-box {
+    border: 2px groove #c0c0c0;
+    padding: 12px;
+    background: white;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .xp-avatar {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0a246a 0%, #3169c4 100%);
+    border: 2px inset #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .xp-tag {
+    display: inline-block;
+    background: #e8e4d8;
+    border: 1px outset #c0c0c0;
+    padding: 1px 6px;
+    font-size: 10px;
+    margin: 2px;
+    cursor: default;
+  }
+  .xp-tag:hover { background: #d0e8ff; border-color: #3169c4; }
+
+  /* ── NOTEPAD WINDOW ── */
+  .notepad-body {
+    background: white;
+    padding: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 200px;
+  }
+
+  /* ── RESIZE HANDLE ── */
+  .resize-handle {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 16px; height: 16px;
+    cursor: se-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--xp-silver-dark) 50%);
+  }
+
+  /* Scrollbar across all */
+  * { scrollbar-width: thin; scrollbar-color: #c8c4bc #e8e4dc; }
+
+  /* ── BLISS BG text ── */
+  #desktop-label {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.07);
+    font-size: 80px;
+    font-weight: bold;
+    pointer-events: none;
+    letter-spacing: 4px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="desktop-label">DansPK</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <div class="desktop-icon" onclick="openWindow('win-about')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="4" width="24" height="24" rx="2" fill="#3169c4"/>
+      <circle cx="16" cy="12" r="5" fill="#fff"/>
+      <path d="M6 28c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#fff" stroke-width="2"/>
+    </svg>
+    My Profile
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-networking')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="2" y="10" width="8" height="6" rx="1" fill="#3169c4" stroke="#0a246a"/>
+      <rect x="12" y="4" width="8" height="6" rx="1" fill="#3169c4" stroke="#0a246a"/>
+      <rect x="22" y="10" width="8" height="6" rx="1" fill="#3169c4" stroke="#0a246a"/>
+      <rect x="12" y="20" width="8" height="6" rx="1" fill="#3169c4" stroke="#0a246a"/>
+      <line x1="6" y1="13" x2="16" y2="7" stroke="#0a246a" stroke-width="1.5"/>
+      <line x1="26" y1="13" x2="16" y2="7" stroke="#0a246a" stroke-width="1.5"/>
+      <line x1="16" y1="10" x2="16" y2="20" stroke="#0a246a" stroke-width="1.5"/>
+    </svg>
+    Network
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-security')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3 L28 8 L28 18 C28 24 22 29 16 31 C10 29 4 24 4 18 L4 8 Z" fill="#3169c4" stroke="#0a246a"/>
+      <path d="M10 16 L14 20 L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    Security
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-virt')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="6" width="26" height="18" rx="2" fill="#e8e4d8" stroke="#0a246a"/>
+      <rect x="6" y="9" width="20" height="12" fill="#3169c4"/>
+      <rect x="12" y="24" width="8" height="3" fill="#0a246a"/>
+      <rect x="8" y="27" width="16" height="2" fill="#0a246a"/>
+    </svg>
+    Virtual Lab
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-cloud')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <path d="M8 22 C4 22 2 19 2 16 C2 13 4.5 11 8 11 C8.5 7 12 4 16 4 C20 4 23.5 7 24 11 C27 11 30 13.5 30 17 C30 20 27.5 22 24 22 Z" fill="#4f8fef" stroke="#0a246a"/>
+    </svg>
+    Cloud
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-dev')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="5" width="26" height="22" rx="2" fill="#fffde8" stroke="#0a246a"/>
+      <path d="M10 12 L6 16 L10 20" stroke="#3169c4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 12 L26 16 L22 20" stroke="#3169c4" stroke-width="2" stroke-linecap="round"/>
+      <line x1="14" y1="22" x2="18" y2="10" stroke="#e84040" stroke-width="1.5"/>
+    </svg>
+    Dev Stack
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-projects')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="8" width="26" height="20" rx="2" fill="#ffe8a0" stroke="#0a246a"/>
+      <rect x="3" y="4" width="14" height="6" rx="1" fill="#f0c040" stroke="#0a246a"/>
+      <line x1="8" y1="15" x2="24" y2="15" stroke="#888" stroke-width="1"/>
+      <line x1="8" y1="19" x2="24" y2="19" stroke="#888" stroke-width="1"/>
+      <line x1="8" y1="23" x2="18" y2="23" stroke="#888" stroke-width="1"/>
+    </svg>
+    Projects
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-stats')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="3" width="26" height="26" rx="2" fill="#e8ffe8" stroke="#0a246a"/>
+      <rect x="7" y="20" width="4" height="8" fill="#3169c4"/>
+      <rect x="14" y="14" width="4" height="14" fill="#3169c4"/>
+      <rect x="21" y="8" width="4" height="20" fill="#3169c4"/>
+    </svg>
+    GitHub Stats
+  </div>
+  <div class="desktop-icon" onclick="openWindow('win-notepad')">
+    <svg class="icon-img" viewBox="0 0 32 32" fill="none">
+      <rect x="5" y="3" width="22" height="26" rx="1" fill="white" stroke="#0a246a"/>
+      <line x1="9" y1="9" x2="23" y2="9" stroke="#3169c4" stroke-width="1.5"/>
+      <line x1="9" y1="13" x2="23" y2="13" stroke="#ccc"/>
+      <line x1="9" y1="17" x2="23" y2="17" stroke="#ccc"/>
+      <line x1="9" y1="21" x2="17" y2="21" stroke="#ccc"/>
+    </svg>
+    Notepad
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ WINDOWS ══════════════════════════════════ -->
+
+<!-- MY PROFILE -->
+<div class="window" id="win-about" style="width:600px;top:40px;left:80px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-about')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#4f8fef"/><circle cx="8" cy="6" r="2.5" fill="white"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="white" stroke-width="1.5"/></svg>
+    <span class="title">My Profile — Nut Youlong (DansPK)</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-about')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-about')">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">View</span>
+    <span class="menu-item">Favorites</span>
+    <span class="menu-item">Help</span>
+  </div>
+  <div class="address-bar">
+    <span>Address</span>
+    <input class="address-input" value="C:\Users\DansPK\Profile\" readonly/>
+  </div>
+  <div class="window-body">
+    <div class="xp-explorer-pane">
+      <div class="xp-sidebar">
+        <div class="xp-sidebar-section">
+          <div class="xp-sidebar-title">Profile Tasks</div>
+          <div class="xp-sidebar-link" onclick="openWindow('win-networking')">&#128279; View Network Skills</div>
+          <div class="xp-sidebar-link" onclick="openWindow('win-security')">&#128279; View Security</div>
+          <div class="xp-sidebar-link" onclick="openWindow('win-projects')">&#128279; View Projects</div>
+          <div class="xp-sidebar-link" onclick="openWindow('win-stats')">&#128279; GitHub Stats</div>
+        </div>
+        <div class="xp-sidebar-section">
+          <div class="xp-sidebar-title">Other Places</div>
+          <div class="xp-sidebar-link">&#127968; github.com/DansPK</div>
+        </div>
+      </div>
+      <div class="xp-main-pane">
+        <div class="xp-about-box">
+          <div class="xp-avatar">NK</div>
+          <div>
+            <div style="font-weight:bold;font-size:14px;color:#0a246a;">Nut Youlong</div>
+            <div style="color:#555;margin-bottom:6px;">@DansPK &nbsp;·&nbsp; Infrastructure Engineer &amp; Network Specialist</div>
+            <div style="font-size:11px;line-height:1.7;">
+              Infrastructure and network professional with hands-on experience across enterprise routing and switching, firewall administration, virtualization platforms, cloud deployments, and security operations. I work across the full stack — from physical network layers and data center infrastructure to cloud-native services and application development.
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-section">
+          <div class="xp-section-header">System Properties</div>
+          <div class="xp-section-body">
+            <table class="xp-table">
+              <tr><th>Property</th><th>Value</th></tr>
+              <tr><td>Role</td><td>Infrastructure Engineer / Network Specialist</td></tr>
+              <tr><td>Focus Areas</td><td>Networking · Security · Virtualization · Cloud · Full-Stack Dev</td></tr>
+              <tr><td>Operating System</td><td>Arch Linux (Hyprland) — Daily Driver</td></tr>
+              <tr><td>Current Work</td><td>Agri-Link platform · EZVIZ Stream System · CI/CD Pipelines</td></tr>
+              <tr><td>Learning</td><td>Binary RE: C → Assembly → Ghidra · Network Observability</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="xp-section">
+          <div class="xp-section-header">Skill Proficiency</div>
+          <div class="xp-section-body">
+            <div class="xp-progress-label"><span>Networking &amp; Routing</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:90%">90%</div></div>
+            <div class="xp-progress-label"><span>Virtualization (Proxmox / VMware)</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:85%">85%</div></div>
+            <div class="xp-progress-label"><span>Security Operations</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:78%">78%</div></div>
+            <div class="xp-progress-label"><span>Cloud (AWS / GCP / Cloudflare)</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:75%">75%</div></div>
+            <div class="xp-progress-label"><span>Full-Stack Development</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:80%">80%</div></div>
+            <div class="xp-progress-label"><span>CI/CD &amp; DevOps</span></div>
+            <div class="xp-progress"><div class="xp-progress-fill" style="width:82%">82%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <span class="status-panel">6 objects</span>
+    <span class="status-panel">Infrastructure Engineer</span>
+  </div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-about')"></div>
+</div>
+
+<!-- NETWORKING -->
+<div class="window hidden" id="win-networking" style="width:620px;top:60px;left:120px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-networking')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="5" width="4" height="3" rx="0.5" fill="white"/><rect x="6" y="2" width="4" height="3" rx="0.5" fill="white"/><rect x="11" y="5" width="4" height="3" rx="0.5" fill="white"/><rect x="6" y="10" width="4" height="3" rx="0.5" fill="white"/><line x1="3" y1="6.5" x2="8" y2="3.5" stroke="white" stroke-width="0.8"/><line x1="13" y1="6.5" x2="8" y2="3.5" stroke="white" stroke-width="0.8"/><line x1="8" y1="5" x2="8" y2="10" stroke="white" stroke-width="0.8"/></svg>
+    <span class="title">Network Connections — Networking &amp; Routing</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-networking')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-networking')">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span><span class="menu-item">Edit</span><span class="menu-item">View</span><span class="menu-item">Advanced</span><span class="menu-item">Help</span>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Network Adapters &amp; Hardware</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Cisco-1BA0D7?style=flat-square&logo=cisco&logoColor=white"/>
+            <img src="https://img.shields.io/badge/MikroTik-293239?style=flat-square&logo=mikrotik&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Huawei-FF0000?style=flat-square&logo=huawei&logoColor=white"/>
+            <img src="https://img.shields.io/badge/F5-E4002B?style=flat-square&logo=f5&logoColor=white"/>
+            <img src="https://img.shields.io/badge/HAProxy-106DA9?style=flat-square&logo=haproxy&logoColor=white"/>
+          </div>
+          <p style="margin-bottom:8px;">Experienced with enterprise-grade switching and routing across Cisco IOS/IOS-XE, MikroTik RouterOS, and Huawei VRP. Capable of designing and troubleshooting complex network topologies across all OSI layers.</p>
+          <table class="xp-table">
+            <tr><th>Protocol / Technology</th><th>Details</th></tr>
+            <tr><td>Dynamic Routing</td><td>OSPF (multi-area), BGP (eBGP/iBGP), route redistribution</td></tr>
+            <tr><td>Layer 2</td><td>VLAN 802.1Q, VTP, STP/RSTP, EtherChannel / LACP, trunking</td></tr>
+            <tr><td>WAN &amp; Tunneling</td><td>IPSec VPN, L2TP, GRE, MPLS</td></tr>
+            <tr><td>Load Balancing</td><td>F5 BIG-IP, HAProxy — Layer 4/7, health checks, SSL offload</td></tr>
+            <tr><td>Traffic Management</td><td>QoS, DSCP marking, policing, shaping, priority queuing</td></tr>
+            <tr><td>SDN</td><td>Software-defined networking, overlay/underlay, automation</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Connection Status</div>
+        <div class="xp-section-body">
+          <table class="xp-table">
+            <tr><th>Adapter</th><th>Type</th><th>Status</th><th>Speed</th></tr>
+            <tr><td>Cisco IOS</td><td>Enterprise Router/Switch</td><td style="color:green;">Connected</td><td>10G</td></tr>
+            <tr><td>MikroTik RouterOS</td><td>SOHO / Lab Router</td><td style="color:green;">Connected</td><td>1G</td></tr>
+            <tr><td>Huawei VRP</td><td>L3 Switch</td><td style="color:green;">Connected</td><td>10G</td></tr>
+            <tr><td>F5 BIG-IP</td><td>Load Balancer</td><td style="color:green;">Connected</td><td>10G</td></tr>
+            <tr><td>HAProxy</td><td>Software LB / Proxy</td><td style="color:green;">Running</td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">5 adapters</span><span class="status-panel">All connected</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-networking')"></div>
+</div>
+
+<!-- SECURITY -->
+<div class="window hidden" id="win-security" style="width:600px;top:80px;left:160px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-security')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 L14 4 L14 9 C14 12 11 14.5 8 15.5 C5 14.5 2 12 2 9 L2 4 Z" fill="white"/><path d="M5 8 L7 10 L11 6" stroke="#3169c4" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="title">Windows Security Center — Security Operations</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-security')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-security')">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span><span class="menu-item">View</span><span class="menu-item">Help</span>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Security Software Installed</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Fortinet_FortiGate-EE3124?style=flat-square&logo=fortinet&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Wazuh_SIEM-3F8EFC?style=flat-square&logo=wazuh&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Cloudflare_Zero_Trust-F38020?style=flat-square&logo=cloudflare&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white"/>
+          </div>
+          <p style="margin-bottom:8px;">Hands-on with Fortinet FortiGate for firewall policy design, NAT, UTM profiles, and SSL/TLS inspection. Wazuh SIEM deployed for log aggregation, threat detection rules, and compliance monitoring. Familiar with Zero Trust network access principles, micro-segmentation, and network forensics.</p>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Security Status</div>
+        <div class="xp-section-body">
+          <table class="xp-table">
+            <tr><th>Domain</th><th>Tools / Capabilities</th><th>Status</th></tr>
+            <tr><td>Firewall</td><td>Fortinet FortiGate — policy design, NAT, UTM, IPS</td><td style="color:green;">Active</td></tr>
+            <tr><td>SIEM</td><td>Wazuh — log aggregation, detection rules, compliance</td><td style="color:green;">Active</td></tr>
+            <tr><td>Zero Trust</td><td>Cloudflare ZT — access policies, tunnels, identity-aware proxy</td><td style="color:green;">Active</td></tr>
+            <tr><td>Network Forensics</td><td>Wireshark, tcpdump, NetFlow, syslog analysis</td><td style="color:green;">Active</td></tr>
+            <tr><td>Access Control</td><td>VLAN micro-segmentation, ACLs, 802.1X</td><td style="color:green;">Active</td></tr>
+            <tr><td>Hardening</td><td>CIS benchmarks, device hardening, patch management</td><td style="color:orange;">In Progress</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">Firewall: ON</span><span class="status-panel">SIEM: Running</span><span class="status-panel">Virus protection: ON</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-security')"></div>
+</div>
+
+<!-- VIRTUALIZATION -->
+<div class="window hidden" id="win-virt" style="width:580px;top:100px;left:200px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-virt')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="9" rx="1" fill="#e8e4d8" stroke="white" stroke-width="0.8"/><rect x="3" y="5" width="10" height="5" fill="#4f8fef"/><rect x="6" y="12" width="4" height="2" fill="white"/><rect x="4" y="14" width="8" height="1" fill="white"/></svg>
+    <span class="title">My Computer — Virtualization &amp; Infrastructure</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-virt')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-virt')">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span><span class="menu-item">Edit</span><span class="menu-item">View</span><span class="menu-item">Help</span>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Hypervisors &amp; Container Platforms</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Proxmox_VE-E57000?style=flat-square&logo=proxmox&logoColor=white"/>
+            <img src="https://img.shields.io/badge/VMware_vCenter-607078?style=flat-square&logo=vmware&logoColor=white"/>
+            <img src="https://img.shields.io/badge/VMware_ESXi-607078?style=flat-square&logo=vmware&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
+          </div>
+          <table class="xp-table">
+            <tr><th>Platform</th><th>Capabilities</th><th>Storage</th></tr>
+            <tr><td>Proxmox VE</td><td>KVM VMs, LXC containers, clustering, HA</td><td>ZFS / NFS</td></tr>
+            <tr><td>VMware vCenter</td><td>vSphere management, HA/DRS, resource pools</td><td>VMFS / NFS</td></tr>
+            <tr><td>VMware ESXi</td><td>Bare-metal hypervisor, vMotion, snapshots</td><td>VMFS</td></tr>
+            <tr><td>Docker</td><td>Compose stacks, containerised services, networking</td><td>Volumes</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Hard Disk Drives</div>
+        <div class="xp-section-body">
+          <table class="xp-table">
+            <tr><th>Drive</th><th>Label</th><th>Usage</th></tr>
+            <tr><td>C:\</td><td>Hypervisor-OS</td><td>Proxmox / ESXi host</td></tr>
+            <tr><td>D:\</td><td>VM-Storage</td><td>VM disk images, LXC rootfs</td></tr>
+            <tr><td>E:\</td><td>Container-Volumes</td><td>Docker bind mounts &amp; volumes</td></tr>
+            <tr><td>F:\</td><td>Backups</td><td>Proxmox backups, snapshots</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">4 platforms</span><span class="status-panel">All running</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-virt')"></div>
+</div>
+
+<!-- CLOUD -->
+<div class="window hidden" id="win-cloud" style="width:560px;top:120px;left:240px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-cloud')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M4 11 C2 11 1 9.5 1 8 C1 6.5 2.25 5.5 4 5.5 C4.25 3.5 6 2 8 2 C10 2 11.75 3.5 12 5.5 C13.5 5.5 15 6.75 15 8.5 C15 10 13.75 11 12 11 Z" fill="white"/></svg>
+    <span class="title">Internet Explorer — Cloud Platforms</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-cloud')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-cloud')">✕</div>
+    </div>
+  </div>
+  <div class="address-bar">
+    <span>Address</span>
+    <input class="address-input" value="https://cloud.danspk.dev/" readonly/>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Cloud Service Providers</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Amazon_AWS-232F3E?style=flat-square&logo=amazon-aws&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=google-cloud&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white"/>
+          </div>
+          <table class="xp-table">
+            <tr><th>Provider</th><th>Services</th></tr>
+            <tr><td>Amazon AWS</td><td>EC2, S3, RDS, VPC, IAM, Route 53, CloudWatch, ELB</td></tr>
+            <tr><td>Google Cloud</td><td>Compute Engine, Cloud Storage, Cloud DNS, IAM, VPC</td></tr>
+            <tr><td>Cloudflare</td><td>DNS, CDN, R2 (Object Storage), Tunnel, Zero Trust, Workers</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">3 providers</span><span class="status-panel">Connected</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-cloud')"></div>
+</div>
+
+<!-- DEV STACK -->
+<div class="window hidden" id="win-dev" style="width:580px;top:60px;left:300px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-dev')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="12" rx="1" fill="#fffde8" stroke="white" stroke-width="0.8"/><path d="M4 6 L2 8 L4 10" stroke="#4f8fef" stroke-width="1.2" stroke-linecap="round"/><path d="M12 6 L14 8 L12 10" stroke="#4f8fef" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="11" x2="9" y2="5" stroke="#e84040" stroke-width="1"/></svg>
+    <span class="title">Developer Tools — Development Stack</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-dev')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-dev')">✕</div>
+    </div>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Backend &amp; Databases</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
+            <img src="https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white"/>
+          </div>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Frontend</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white"/>
+            <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
+            <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB"/>
+            <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white"/>
+          </div>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">DevOps &amp; Operating Systems</div>
+        <div class="xp-section-body">
+          <div class="badge-row">
+            <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white"/>
+            <img src="https://img.shields.io/badge/Windows_Server-0078D6?style=flat-square&logo=windows&logoColor=white"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">All tools installed</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-dev')"></div>
+</div>
+
+<!-- PROJECTS -->
+<div class="window hidden" id="win-projects" style="width:640px;top:80px;left:160px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-projects')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="10" rx="1" fill="#ffe8a0" stroke="white" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="0.5" fill="#f0c040" stroke="white" stroke-width="0.8"/></svg>
+    <span class="title">My Documents — Projects</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-projects')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-projects')">✕</div>
+    </div>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+
+      <div class="xp-card">
+        <div class="xp-card-title">Agri-Link</div>
+        <div class="xp-card-sub">Spring Boot · Next.js · PostgreSQL · WebSocket · JWT</div>
+        <p>Agricultural platform with government-regulated market pricing, role-based access control for farmers, buyers, regulators, and administrators. Features real-time price feeds via WebSocket and a full RBAC system with JWT authentication.</p>
+        <div style="margin-top:6px;">
+          <span class="xp-tag">Spring Boot</span><span class="xp-tag">Next.js</span><span class="xp-tag">PostgreSQL</span><span class="xp-tag">WebSocket</span><span class="xp-tag">RBAC</span>
+        </div>
+      </div>
+
+      <div class="xp-card">
+        <div class="xp-card-title">EZVIZ Stream System</div>
+        <div class="xp-card-sub">Spring Boot · FFmpeg · Cloudflare R2 · Presigned URLs</div>
+        <p>RTSP stream ingestion via FFmpeg, segmented HLS upload pipeline to Cloudflare R2 object storage, and presigned URL video delivery through a Spring Boot backend. Designed for private secure video access without public bucket exposure.</p>
+        <div style="margin-top:6px;">
+          <span class="xp-tag">FFmpeg</span><span class="xp-tag">RTSP</span><span class="xp-tag">HLS</span><span class="xp-tag">Cloudflare R2</span><span class="xp-tag">Spring Boot</span>
+        </div>
+      </div>
+
+      <div class="xp-card">
+        <div class="xp-card-title">CI/CD Pipeline</div>
+        <div class="xp-card-sub">GitHub Actions · GHCR · Docker · HAProxy · Telegram</div>
+        <p>Fully automated build, test, and deploy pipeline with GitHub Container Registry, HAProxy for zero-downtime blue-green deployments, Telegram deployment notifications, and automatic rollback on health-check failure.</p>
+        <div style="margin-top:6px;">
+          <span class="xp-tag">GitHub Actions</span><span class="xp-tag">GHCR</span><span class="xp-tag">HAProxy</span><span class="xp-tag">Docker</span><span class="xp-tag">Blue-Green</span>
+        </div>
+      </div>
+
+      <div class="xp-card">
+        <div class="xp-card-title">Homelab Infrastructure</div>
+        <div class="xp-card-sub">Proxmox · Docker · Caddy · AdGuard · Gitea · MikroTik</div>
+        <p>Self-hosted full-stack infrastructure with VLAN segmentation, wildcard TLS via Caddy + Cloudflare DNS challenge, internal DNS with AdGuard Home, self-hosted Git with Gitea, and containerised services distributed across multiple hypervisors.</p>
+        <div style="margin-top:6px;">
+          <span class="xp-tag">Proxmox</span><span class="xp-tag">VLAN</span><span class="xp-tag">Caddy</span><span class="xp-tag">AdGuard</span><span class="xp-tag">Gitea</span><span class="xp-tag">Docker</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">4 projects</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-projects')"></div>
+</div>
+
+<!-- STATS -->
+<div class="window hidden" id="win-stats" style="width:560px;top:100px;left:200px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-stats')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="1" fill="#e8ffe8" stroke="white" stroke-width="0.8"/><rect x="3" y="10" width="2" height="4" fill="#3169c4"/><rect x="7" y="7" width="2" height="7" fill="#3169c4"/><rect x="11" y="4" width="2" height="10" fill="#3169c4"/></svg>
+    <span class="title">Task Manager — GitHub Stats</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-stats')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-stats')">✕</div>
+    </div>
+  </div>
+  <div class="window-body">
+    <div class="content-area">
+      <div class="xp-section">
+        <div class="xp-section-header">Performance</div>
+        <div class="xp-section-body" style="text-align:center;">
+          <img src="https://github-readme-stats.vercel.app/api?username=DansPK&show_icons=true&hide_border=true&bg_color=ffffff&title_color=0a246a&icon_color=3169c4&text_color=333&count_private=true" style="max-width:100%;margin-bottom:8px;" alt="GitHub Stats"/>
+          <br/>
+          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DansPK&layout=compact&hide_border=true&bg_color=ffffff&title_color=0a246a&text_color=333&langs_count=7" style="max-width:100%;" alt="Top Languages"/>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Commit Streak</div>
+        <div class="xp-section-body" style="text-align:center;">
+          <img src="https://streak-stats.demolab.com?user=DansPK&hide_border=true&background=ffffff&ring=0a246a&fire=3169c4&currStreakLabel=0a246a&sideLabels=555&dates=888&sideNums=0a246a&currStreakNum=0a246a" style="max-width:100%;" alt="Streak Stats"/>
+        </div>
+      </div>
+      <div class="xp-section">
+        <div class="xp-section-header">Activity Graph</div>
+        <div class="xp-section-body" style="text-align:center;">
+          <img src="https://github-readme-activity-graph.vercel.app/graph?username=DansPK&bg_color=ffffff&color=555&line=3169c4&point=0a246a&area=true&hide_border=true" style="max-width:100%;" alt="Activity Graph"/>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">github.com/DansPK</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-stats')"></div>
+</div>
+
+<!-- NOTEPAD -->
+<div class="window hidden" id="win-notepad" style="width:480px;top:120px;left:280px;">
+  <div class="title-bar" onmousedown="startDrag(event,'win-notepad')">
+    <svg class="icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="0.5" fill="white" stroke="white" stroke-width="0.8"/><line x1="4" y1="4" x2="12" y2="4" stroke="#3169c4" stroke-width="1"/><line x1="4" y1="6.5" x2="12" y2="6.5" stroke="#ccc"/><line x1="4" y1="9" x2="12" y2="9" stroke="#ccc"/><line x1="4" y1="11.5" x2="9" y2="11.5" stroke="#ccc"/></svg>
+    <span class="title">Notepad — currently.txt</span>
+    <div class="title-buttons">
+      <div class="title-btn btn-min" onclick="minimizeWindow('win-notepad')">_</div>
+      <div class="title-btn btn-max">□</div>
+      <div class="title-btn btn-close" onclick="closeWindow('win-notepad')">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span><span class="menu-item">Edit</span><span class="menu-item">Format</span><span class="menu-item">View</span><span class="menu-item">Help</span>
+  </div>
+  <div class="window-body">
+    <div class="notepad-body">Currently working on:
+
+[ ] Agri-Link — Feature 6: Government-Regulated
+    Market Price module (Spring Boot + Next.js)
+
+[ ] EZVIZ Stream System — RTSP pipeline
+    architecture and Cloudflare R2 integration
+
+[ ] Reverse Engineering roadmap:
+    C  ->  Assembly  ->  Ghidra  ->  Binary analysis
+
+[ ] Network observability stack:
+    Grafana + Prometheus + NetFlow
+
+[ ] IDS/IPS integration with Wazuh
+    across homelab network segments
+
+[ ] Studying: BGP advanced path selection,
+    route reflectors, and policy
+
+---
+Last saved: just now
+    </div>
+  </div>
+  <div class="status-bar"><span class="status-panel">Ln 1, Col 1</span><span class="status-panel">100%</span><span class="status-panel">Windows (CRLF)</span></div>
+  <div class="resize-handle" onmousedown="startResize(event,'win-notepad')"></div>
+</div>
+
+<!-- TASKBAR -->
+<div id="taskbar">
+  <div id="start-btn" onclick="toggleStart()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="7" r="6" fill="white" opacity="0.9"/>
+      <text x="3.5" y="10" font-size="8" fill="#1a6a00" font-weight="bold">XP</text>
+    </svg>
+    start
+  </div>
+  <div id="task-buttons"></div>
+  <div id="clock"></div>
+</div>
+
+<script>
+// ── WINDOW MANAGEMENT ──
+let zTop = 100;
+let windows = {};
+let minimized = {};
+
+function openWindow(id) {
+  const w = document.getElementById(id);
+  w.classList.remove('hidden');
+  w.style.zIndex = ++zTop;
+  minimized[id] = false;
+  updateTaskbar();
+}
+
+function closeWindow(id) {
+  document.getElementById(id).classList.add('hidden');
+  minimized[id] = false;
+  updateTaskbar();
+}
+
+function minimizeWindow(id) {
+  const w = document.getElementById(id);
+  if (!w.classList.contains('hidden')) {
+    w.classList.add('hidden');
+    minimized[id] = true;
+    updateTaskbar();
+  }
+}
+
+function focusWindow(id) {
+  const w = document.getElementById(id);
+  if (minimized[id]) {
+    w.classList.remove('hidden');
+    minimized[id] = false;
+  }
+  w.style.zIndex = ++zTop;
+  updateTaskbar();
+}
+
+// ── DRAG ──
+let dragging = null, dragOffX = 0, dragOffY = 0;
+
+function startDrag(e, id) {
+  if (e.target.closest('.title-btn')) return;
+  dragging = id;
+  const w = document.getElementById(id);
+  w.style.zIndex = ++zTop;
+  const rect = w.getBoundingClientRect();
+  dragOffX = e.clientX - rect.left;
+  dragOffY = e.clientY - rect.top;
+  e.preventDefault();
+  updateTaskbar();
+}
+
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const w = document.getElementById(dragging);
+  w.style.left = Math.max(0, e.clientX - dragOffX) + 'px';
+  w.style.top  = Math.max(0, e.clientY - dragOffY) + 'px';
+  w.style.position = 'absolute';
+});
+
+document.addEventListener('mouseup', () => { dragging = null; });
+
+// ── RESIZE ──
+let resizing = null, resizeStartX = 0, resizeStartY = 0, resizeStartW = 0, resizeStartH = 0;
+
+function startResize(e, id) {
+  resizing = id;
+  const w = document.getElementById(id);
+  resizeStartX = e.clientX;
+  resizeStartY = e.clientY;
+  resizeStartW = w.offsetWidth;
+  resizeStartH = w.offsetHeight;
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+document.addEventListener('mousemove', e => {
+  if (!resizing) return;
+  const w = document.getElementById(resizing);
+  const newW = Math.max(320, resizeStartW + e.clientX - resizeStartX);
+  const newH = Math.max(200, resizeStartH + e.clientY - resizeStartY);
+  w.style.width  = newW + 'px';
+  w.style.height = newH + 'px';
+});
+
+document.addEventListener('mouseup', () => { resizing = null; });
+
+// ── TASKBAR ──
+const winLabels = {
+  'win-about':      'My Profile',
+  'win-networking': 'Network',
+  'win-security':   'Security',
+  'win-virt':       'Virtual Lab',
+  'win-cloud':      'Cloud',
+  'win-dev':        'Dev Stack',
+  'win-projects':   'Projects',
+  'win-stats':      'GitHub Stats',
+  'win-notepad':    'Notepad',
+};
+
+function updateTaskbar() {
+  const container = document.getElementById('task-buttons');
+  container.innerHTML = '';
+  Object.keys(winLabels).forEach(id => {
+    const w = document.getElementById(id);
+    const visible = !w.classList.contains('hidden');
+    const isMini = minimized[id];
+    if (visible || isMini) {
+      const btn = document.createElement('div');
+      btn.className = 'task-btn' + (visible && !isMini ? ' active' : '');
+      btn.textContent = winLabels[id];
+      btn.onclick = () => {
+        if (visible && !isMini) { minimizeWindow(id); }
+        else { focusWindow(id); }
+      };
+      container.appendChild(btn);
+    }
+  });
+}
+
+// ── CLOCK ──
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m;
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+// ── START ──
+let startOpen = false;
+function toggleStart() { startOpen = !startOpen; }
+
+// ── INIT: open profile window ──
+openWindow('win-about');
+</script>
+</body>
+</html>
